@@ -1,0 +1,113 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    border-bottom: 1px solid var(--gray-200);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .logoIcon {
+    background: var(--primary);
+    color: var(--white);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  .logoText {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+  }
+  
+  .links {
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .link {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+  }
+  
+  .link:hover {
+    color: var(--primary);
+  }
+  
+  .active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+  }
+  
+  .profileLink {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  .profileLink:hover {
+    color: var(--primary);
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .navLink {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  
+  .navLink:hover {
+    color: var(--primary);
+  }
+  
+  .registerBtn {
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  
+  .registerBtn:hover {
+    background: var(--primary-dark);
+  }
+  
+  .logoutBtn {
+    background: none;
+    color: var(--gray-400);
+    font-size: 0.85rem;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  
+  .logoutBtn:hover {
+    color: var(--red);
+  }

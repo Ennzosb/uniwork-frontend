@@ -1,0 +1,158 @@
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+  }
+  
+  .header {
+    margin-bottom: 2rem;
+  }
+  
+  .backBtn {
+    background: none;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    transition: color 0.2s;
+  }
+  
+  .backBtn:hover {
+    color: var(--primary);
+  }
+  
+  .pageTitle {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--gray-800);
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  
+  .section {
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+  
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+  
+  .hint {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+  }
+  
+  .input {
+    padding: 0.65rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  
+  .input:focus {
+    border-color: var(--primary);
+  }
+  
+  .textarea {
+    padding: 0.65rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    resize: vertical;
+  }
+  
+  .textarea:focus {
+    border-color: var(--primary);
+  }
+  
+  .select {
+    padding: 0.65rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    background: var(--white);
+    color: var(--gray-800);
+  }
+  
+  .select:focus {
+    border-color: var(--primary);
+  }
+  
+  .error {
+    color: var(--red);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+  
+  .cancelBtn {
+    background: none;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  
+  .cancelBtn:hover {
+    border-color: var(--gray-400);
+    color: var(--gray-800);
+  }
+  
+  .saveBtn {
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.7rem 1.75rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  
+  .saveBtn:hover:not(:disabled) {
+    background: var(--primary-dark);
+  }
+  
+  .saveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
