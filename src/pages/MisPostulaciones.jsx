@@ -18,9 +18,18 @@ const STATUS_COLOR = {
   rejected: 'red',
 }
 
+const TABS = [
+  { key: 'all', label: 'Todas' },
+  { key: 'sent', label: 'Enviadas' },
+  { key: 'reviewing', label: 'En revisión' },
+  { key: 'accepted', label: 'Aceptadas' },
+  { key: 'rejected', label: 'Rechazadas' },
+]
+
 function MisPostulaciones() {
   const [applications, setApplications] = useState([])
   const [loading, setLoading] = useState(true)
+  const [activeTab, setActiveTab] = useState('all')
 
   useEffect(() => {
     api.get('/applications/my')
@@ -28,6 +37,10 @@ function MisPostulaciones() {
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [])
+
+  const filtered = activeTab === 'all'
+    ? applications
+    : applications.filter(a => a.status === activeTab)
 
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
 
@@ -43,32 +56,58 @@ function MisPostulaciones() {
             <Link to="/empleos" className={styles.link}>Ver empleos disponibles</Link>
           </div>
         ) : (
-          <div className={styles.list}>
-            {applications.map(app => (
-              <div key={app.id} className={styles.card}>
-                <div className={styles.cardLeft}>
-                  <div className={styles.avatar}>
-                    {app.company_name?.charAt(0).toUpperCase()}
-                  </div>
-                  <div>
-                    <h3 className={styles.offerTitle}>{app.offer_title}</h3>
-                    <p className={styles.company}>{app.company_name}</p>
-                    <p className={styles.date}>
-                      Postulado el {new Date(app.created_at).toLocaleDateString('es-AR')}
-                    </p>
-                  </div>
-                </div>
-                <div className={styles.cardRight}>
-                  <span className={`${styles.status} ${styles[STATUS_COLOR[app.status]]}`}>
-                    {STATUS_LABEL[app.status] || app.status}
+          <>
+            <div className={styles.tabs}>
+              {TABS.map(tab => (
+                <button
+                  key={tab.key}
+                  className={`${styles.tab} ${activeTab === tab.key ? styles.tabActive : ''}`}
+                  onClick={() => setActiveTab(tab.key)}
+                >
+                  {tab.label}
+                  <span className={styles.tabCount}>
+                    {tab.key === 'all' ? applications.length : applications.filter(a => a.status === tab.key).length}
                   </span>
-                  <Link to={`/ofertas/${app.offer_id}`} className={styles.detailBtn}>
-                    Ver oferta
-                  </Link>
-                </div>
+                </button>
+              ))}
+            </div>
+
+            {filtered.length === 0 ? (
+              <div className={styles.emptyFilter}>No hay postulaciones con este estado.</div>
+            ) : (
+              <div className={styles.list}>
+                {filtered.map(app => {
+                  const title = app.jobOffer?.title ?? ''
+                  const companyName = app.jobOffer?.company?.companyName ?? ''
+                  const offerId = app.jobOffer?.id ?? ''
+                  return (
+                    <div key={app.id} className={styles.card}>
+                      <div className={styles.cardLeft}>
+                        <div className={styles.avatar}>
+                          {companyName.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <h3 className={styles.offerTitle}>{title}</h3>
+                          <p className={styles.company}>{companyName}</p>
+                          <p className={styles.date}>
+                            Postulado el {new Date(app.createdAt).toLocaleDateString('es-AR')}
+                          </p>
+                        </div>
+                      </div>
+                      <div className={styles.cardRight}>
+                        <span className={`${styles.status} ${styles[STATUS_COLOR[app.status]]}`}>
+                          {STATUS_LABEL[app.status] || app.status}
+                        </span>
+                        <Link to={`/ofertas/${offerId}`} className={styles.detailBtn}>
+                          Ver oferta
+                        </Link>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </main>
     </>

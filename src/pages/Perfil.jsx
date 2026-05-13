@@ -14,7 +14,7 @@ function Perfil() {
     city: '',
     career: '',
   })
-  const [cvName, setCvName] = useState(null)
+  const [cvLoaded, setCvLoaded] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -31,7 +31,7 @@ function Perfil() {
           city: p.city || '',
           career: p.career || '',
         })
-        setCvName(p.cvPath || null)
+        setCvLoaded(!!p.cvPath)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -59,7 +59,7 @@ function Perfil() {
       await api.post('/students/profile/cv', fd, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
-      setCvName(file.name)
+      setCvLoaded(true)
     } catch {}
   }
 
@@ -82,19 +82,22 @@ function Perfil() {
 
             <div className={styles.cvCard}>
               <h3 className={styles.cvTitle}>Estado del CV</h3>
-              {cvName ? (
+              {cvLoaded ? (
                 <>
-                  <p className={styles.cvName}>📄 {cvName}</p>
+                  <p className={styles.cvStatus}>✅ CV cargado</p>
                   <label className={styles.cvBtn}>
                     Cambiar CV
                     <input type="file" accept=".pdf" onChange={handleCv} hidden />
                   </label>
                 </>
               ) : (
-                <label className={styles.cvBtn}>
-                  Subir CV
-                  <input type="file" accept=".pdf" onChange={handleCv} hidden />
-                </label>
+                <>
+                  <p className={styles.cvStatusEmpty}>Sin CV cargado</p>
+                  <label className={styles.cvBtn}>
+                    Subir CV
+                    <input type="file" accept=".pdf" onChange={handleCv} hidden />
+                  </label>
+                </>
               )}
             </div>
           </div>

@@ -3,7 +3,6 @@ import api from "../../services/api";
 import styles from "./Admin.module.css";
 
 const CATEGORY_LABELS = { flexible: "Empleo flexible", internship: "Pasantía" };
-const STATUS_LABELS = { active: "Activa", paused: "Pausada", closed: "Cerrada" };
 
 export default function AdminOfertas() {
   const [offers, setOffers] = useState([]);
@@ -57,20 +56,20 @@ export default function AdminOfertas() {
               <tr key={o.id}>
                 <td>{o.id}</td>
                 <td>{o.title}</td>
-                <td>{o.company?.companyName ?? o.company?.company_name ?? "—"}</td>
+                <td>{o.company?.companyName ?? "—"}</td>
                 <td>{CATEGORY_LABELS[o.category] ?? o.category}</td>
                 <td>
-                  <span className={o.status === "active" ? styles.active : styles.inactive}>
-                    {STATUS_LABELS[o.status] ?? o.status}
+                  <span className={o.isActive ? styles.active : styles.inactive}>
+                    {o.isActive ? "Activa" : "Inactiva"}
                   </span>
                 </td>
-                <td>{o.isFeatured ?? o.is_featured ? "⭐" : "—"}</td>
+                <td>{o.isFeatured ? "⭐" : "—"}</td>
                 <td className={styles.actions}>
                   <button
                     className={styles.btnSecondary}
                     onClick={() => toggleFeatured(o.id)}
                   >
-                    {o.isFeatured ?? o.is_featured ? "Quitar destacada" : "Destacar"}
+                    {o.isFeatured ? "Quitar destacada" : "Destacar"}
                   </button>
                   <button className={styles.btnDanger} onClick={() => deleteOffer(o.id)}>
                     Eliminar

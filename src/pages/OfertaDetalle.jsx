@@ -13,16 +13,17 @@ function OfertaDetalle() {
   const [loading, setLoading] = useState(true)
   const [applying, setApplying] = useState(false)
   const [applied, setApplied] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const [coverLetter, setCoverLetter] = useState('')
   const [error, setError] = useState('')
+  const [reporting, setReporting] = useState(false)
+  const [reportSent, setReportSent] = useState(false)
+  const [reportReason, setReportReason] = useState('')
+  const [showReportForm, setShowReportForm] = useState(false)
 
   useEffect(() => {
     api.get(`/offers/${id}`)
       .then(res => {
         setOffer(res.data.offer)
         setApplied(res.data.offer.already_applied || false)
-        setSaved(res.data.offer.already_saved || false)
       })
       .catch(() => navigate('/'))
       .finally(() => setLoading(false))
@@ -33,7 +34,7 @@ function OfertaDetalle() {
     setApplying(true)
     setError('')
     try {
-      await api.post(`/applications/offers/${id}/apply`, { coverLetter })
+      await api.post(`/applications/offers/${id}/apply`, {})
       setApplied(true)
     } catch (err) {
       setError(err.response?.data?.message || 'Error al postularse')
@@ -42,17 +43,16 @@ function OfertaDetalle() {
     }
   }
 
-  const handleSave = async () => {
+  const handleReport = async () => {
     if (!user) return navigate('/login')
+    if (reportReason.length < 10) return
+    setReporting(true)
     try {
-      if (saved) {
-        await api.delete(`/saved/${id}`)
-        setSaved(false)
-      } else {
-        await api.post(`/saved/${id}`)
-        setSaved(true)
-      }
+      await api.post('/reports', { type: 'offer', targetId: parseInt(id), reason: reportReason })
+      setReportSent(true)
+      setShowReportForm(false)
     } catch {}
+    finally { setReporting(false) }
   }
 
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
@@ -60,7 +60,6 @@ function OfertaDetalle() {
 
   const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
   const isStudent = user?.role === 'student'
-  const canInteract = isStudent
 
   return (
     <>
@@ -106,32 +105,47 @@ function OfertaDetalle() {
             </div>
           )}
 
-          {!applied && isStudent && (
-            <div className={styles.section}>
-              <h2 className={styles.sectionTitle}>Carta de presentación</h2>
-              <textarea
-                className={styles.coverLetter}
-                rows={4}
-                placeholder="Contale a la empresa por qué sos el candidato ideal... (opcional)"
-                value={coverLetter}
-                onChange={e => setCoverLetter(e.target.value)}
-              />
-            </div>
-          )}
-
           {error && <p className={styles.error}>{error}</p>}
 
-          {canInteract && (
+          {isStudent && (
             <div className={styles.actions}>
-              <button className={styles.saveBtn} onClick={handleSave}>
-                {saved ? '❤️ Guardado' : '🤍 Guardar'}
-              </button>
               <button
                 className={styles.applyBtn}
                 onClick={handleApply}
                 disabled={applying || applied}
               >
                 {applied ? '✅ Postulado' : applying ? 'Enviando...' : 'Postularme'}
+              </button>
+            </div>
+          )}
+
+          {isStudent && (
+            <div className={styles.reportArea}>
+              {!reportSent ? (
+                <button className={styles.reportBtn} onClick={() => setShowReportForm(!showReportForm)}>
+                  ¿Algo está mal? Reportar esta oferta
+                </button>
+              ) : (
+                <p className={styles.reportSuccess}>Reporte enviado</p>
+              )}
+            </div>
+          )}
+
+          {isStudent && showReportForm && (
+            <div className={styles.section}>
+              <textarea
+                className={styles.reportTextarea}
+                rows={3}
+                placeholder="Describí el problema (mínimo 10 caracteres)"
+                value={reportReason}
+                onChange={e => setReportReason(e.target.value)}
+              />
+              <button
+                className={styles.applyBtn}
+                onClick={handleReport}
+                disabled={reporting || reportReason.length < 10}
+              >
+                {reporting ? 'Enviando...' : 'Enviar reporte'}
               </button>
             </div>
           )}

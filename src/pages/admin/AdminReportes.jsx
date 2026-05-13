@@ -36,7 +36,6 @@ export default function AdminReportes() {
               <th>ID</th>
               <th>Oferta</th>
               <th>Motivo</th>
-              <th>Descripción</th>
               <th>Estado</th>
               <th>Acciones</th>
             </tr>
@@ -45,22 +44,21 @@ export default function AdminReportes() {
             {reports.map(r => (
               <tr key={r.id}>
                 <td>{r.id}</td>
-                <td>{r.offer?.title ?? r.offer_id}</td>
+                <td>{r.offer?.title ?? r.offerId ?? '—'}</td>
                 <td>{r.reason}</td>
-                <td className={styles.descCell}>{r.description ?? "—"}</td>
                 <td>
-                  <span className={styles["report_" + r.status]}>
+                  <span className={styles['report_' + r.status]}>
                     {STATUS_LABELS[r.status] ?? r.status}
                   </span>
                 </td>
                 <td className={styles.actions}>
-                  {r.status === "pending" && (
-                    <button className={styles.btnWarn} onClick={() => updateStatus(r.id, "dismissed")}>
+                  {r.status === 'pending' && (
+                    <button className={styles.btnWarn} onClick={() => updateStatus(r.id, 'dismissed')}>
                       Desestimar
                     </button>
                   )}
-                  {r.status !== "resolved" && (
-                    <button className={styles.btnSuccess} onClick={() => updateStatus(r.id, "resolved")}>
+                  {r.status !== 'resolved' && (
+                    <button className={styles.btnSuccess} onClick={() => updateStatus(r.id, 'resolved')}>
                       Resolver
                     </button>
                   )}

@@ -100,21 +100,6 @@
   white-space: pre-line;
 }
 
-.coverLetter {
-  width: 100%;
-  padding: 0.65rem 1rem;
-  border: 1.5px solid var(--gray-200);
-  border-radius: 8px;
-  font-size: 0.9rem;
-  outline: none;
-  resize: vertical;
-  font-family: var(--font);
-}
-
-.coverLetter:focus {
-  border-color: var(--primary);
-}
-
 .error {
   color: var(--red);
   font-size: 0.875rem;
@@ -126,21 +111,6 @@
   justify-content: flex-end;
   padding-top: 0.5rem;
   border-top: 1px solid var(--gray-200);
-}
-
-.saveBtn {
-  background: var(--white);
-  border: 1.5px solid var(--gray-200);
-  border-radius: 8px;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: border-color 0.2s;
-}
-
-.saveBtn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
 }
 
 .applyBtn {
@@ -160,4 +130,41 @@
 .applyBtn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.reportArea {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 0.25rem;
+}
+
+.reportBtn {
+  background: transparent;
+  border: none;
+  color: var(--gray-400);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.reportBtn:hover {
+  color: var(--red);
+}
+
+.reportTextarea {
+  width: 100%;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  resize: vertical;
+  margin-bottom: 0.75rem;
+  font-family: var(--font);
+}
+
+.reportSuccess {
+  color: var(--green);
+  font-size: 0.9rem;
 }

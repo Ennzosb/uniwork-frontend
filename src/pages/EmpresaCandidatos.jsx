@@ -39,6 +39,21 @@ function EmpresaCandidatos() {
       .catch(function() {})
   }
 
+  const handleDownloadCV = function(studentId, studentName) {
+    api.get('/students/' + studentId + '/cv', { responseType: 'blob' })
+      .then(function(res) {
+        const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }))
+        const link = document.createElement('a')
+        link.href = url
+        link.setAttribute('download', 'CV_' + studentName.replace(' ', '_') + '.pdf')
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+        window.URL.revokeObjectURL(url)
+      })
+      .catch(function() {})
+  }
+
   const statusLabel = function(status) {
     if (status === 'reviewing') return { text: 'En revisión', cls: styles.statusReviewing }
     if (status === 'accepted') return { text: 'Aceptado', cls: styles.statusAccepted }
@@ -77,6 +92,7 @@ function EmpresaCandidatos() {
           <div className={styles.list}>
             {applications.map(function(app) {
               var label = statusLabel(app.status)
+              var studentName = (app.student?.firstName || '') + ' ' + (app.student?.lastName || '')
               return (
                 <div key={app.id} className={styles.card}>
                   <div className={styles.cardLeft}>
@@ -84,7 +100,7 @@ function EmpresaCandidatos() {
                       {app.student?.firstName ? app.student.firstName.charAt(0).toUpperCase() : '?'}
                     </div>
                     <div className={styles.info}>
-                      <p className={styles.name}>{app.student?.firstName} {app.student?.lastName}</p>
+                      <p className={styles.name}>{studentName}</p>
                       {app.student?.career && (
                         <p className={styles.institution}>{app.student.career}</p>
                       )}
@@ -94,10 +110,13 @@ function EmpresaCandidatos() {
                     </div>
                   </div>
                   <div className={styles.cardRight}>
-                    {app.cv_url && (
-                      <a href={app.cv_url} target="_blank" rel="noreferrer" className={styles.cvLink}>
-                        Ver CV
-                      </a>
+                    {app.student?.id && (
+                      <button
+                        className={styles.cvBtn}
+                        onClick={function() { handleDownloadCV(app.student.id, studentName) }}
+                      >
+                        Descargar CV
+                      </button>
                     )}
                     <span className={styles.status + ' ' + label.cls}>{label.text}</span>
                     <select
