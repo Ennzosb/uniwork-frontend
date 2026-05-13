@@ -11,7 +11,8 @@ function Pasantias() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    api.get('/offers', { params: { type: 'internship', search, location } })
+    setLoading(true)
+    api.get('/offers', { params: { category: 'internship', search, city: location } })
       .then(res => setOffers(res.data.offers || []))
       .catch(() => setOffers([]))
       .finally(() => setLoading(false))

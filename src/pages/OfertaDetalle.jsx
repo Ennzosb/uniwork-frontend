@@ -58,6 +58,10 @@ function OfertaDetalle() {
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
   if (!offer) return null
 
+  const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
+  const isStudent = user?.role === 'student'
+  const canInteract = isStudent
+
   return (
     <>
       <Navbar />
@@ -65,20 +69,20 @@ function OfertaDetalle() {
         <div className={styles.card}>
           <div className={styles.header}>
             <div className={styles.avatar}>
-              {offer.company_name?.charAt(0).toUpperCase()}
+              {companyName.charAt(0).toUpperCase()}
             </div>
             <div>
               <div className={styles.titleRow}>
                 <h1 className={styles.title}>{offer.title}</h1>
                 {offer.is_new && <span className={styles.badge}>Nuevo</span>}
               </div>
-              <p className={styles.company}>{offer.company_name}</p>
+              <p className={styles.company}>{companyName}</p>
             </div>
           </div>
 
           <div className={styles.meta}>
-            <span>📍 {offer.location}</span>
-            <span>💼 {offer.job_type}</span>
+            <span>📍 {offer.city ?? offer.location}</span>
+            <span>💼 {offer.schedule ?? offer.job_type}</span>
             {offer.salary && <span>💰 ${offer.salary} / mes</span>}
           </div>
 
@@ -102,7 +106,7 @@ function OfertaDetalle() {
             </div>
           )}
 
-          {!applied && user?.role === 'student' && (
+          {!applied && isStudent && (
             <div className={styles.section}>
               <h2 className={styles.sectionTitle}>Carta de presentación</h2>
               <textarea
@@ -117,18 +121,20 @@ function OfertaDetalle() {
 
           {error && <p className={styles.error}>{error}</p>}
 
-          <div className={styles.actions}>
-            <button className={styles.saveBtn} onClick={handleSave}>
-              {saved ? '❤️ Guardado' : '🤍 Guardar'}
-            </button>
-            <button
-              className={styles.applyBtn}
-              onClick={handleApply}
-              disabled={applying || applied}
-            >
-              {applied ? '✅ Postulado' : applying ? 'Enviando...' : 'Postularme'}
-            </button>
-          </div>
+          {canInteract && (
+            <div className={styles.actions}>
+              <button className={styles.saveBtn} onClick={handleSave}>
+                {saved ? '❤️ Guardado' : '🤍 Guardar'}
+              </button>
+              <button
+                className={styles.applyBtn}
+                onClick={handleApply}
+                disabled={applying || applied}
+              >
+                {applied ? '✅ Postulado' : applying ? 'Enviando...' : 'Postularme'}
+              </button>
+            </div>
+          )}
         </div>
       </main>
     </>

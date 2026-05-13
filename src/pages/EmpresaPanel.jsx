@@ -7,22 +7,24 @@ import styles from './EmpresaPanel.module.css'
 function EmpresaPanel() {
   const [offers, setOffers] = useState([])
   const [stats, setStats] = useState({ total: 0, active: 0, applications: 0 })
+  const [isVerified, setIsVerified] = useState(true)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
   useEffect(() => {
-    api.get('/companies/my-offers')
-      .then(res => {
-        const data = res.data.offers || []
-        setOffers(data)
-        setStats({
-          total: data.length,
-          active: data.filter(o => o.isActive === true).length,
-          applications: data.reduce((acc, o) => acc + (o.applications_count || 0), 0),
-        })
+    Promise.all([
+      api.get('/auth/me'),
+      api.get('/companies/my-offers'),
+    ]).then(([meRes, offersRes]) => {
+      setIsVerified(meRes.data.profile?.isVerified ?? false)
+      const data = offersRes.data.offers || []
+      setOffers(data)
+      setStats({
+        total: data.length,
+        active: data.filter(o => o.isActive === true).length,
+        applications: data.reduce((acc, o) => acc + (o.applications_count || 0), 0),
       })
-      .catch(() => {})
-      .finally(() => setLoading(false))
+    }).catch(() => {}).finally(() => setLoading(false))
   }, [])
 
   const handleDelete = async (id) => {
@@ -46,14 +48,27 @@ function EmpresaPanel() {
     <>
       <Navbar />
       <main className={styles.container}>
+
+        {!isVerified && (
+          <div className={styles.verificationBanner}>
+            <span className={styles.bannerIcon}>⏳</span>
+            <div>
+              <strong>Tu empresa está pendiente de verificación</strong>
+              <p>Un administrador revisará tu cuenta pronto. Mientras tanto, podés completar tu perfil pero no podrás publicar ofertas.</p>
+            </div>
+          </div>
+        )}
+
         <div className={styles.header}>
           <div>
             <h1 className={styles.pageTitle}>Panel de empresa</h1>
             <p className={styles.subtitle}>Gestioná tus ofertas y revisá los postulantes.</p>
           </div>
-          <button className={styles.newBtn} onClick={() => navigate('/empresa/ofertas/nueva')}>
-            + Nueva oferta
-          </button>
+          {isVerified && (
+            <button className={styles.newBtn} onClick={() => navigate('/empresa/ofertas/nueva')}>
+              + Nueva oferta
+            </button>
+          )}
         </div>
 
         <div className={styles.statsRow}>
@@ -75,10 +90,16 @@ function EmpresaPanel() {
 
         {offers.length === 0 ? (
           <div className={styles.empty}>
-            <p>Todavía no publicaste ninguna oferta.</p>
-            <button className={styles.newBtn} onClick={() => navigate('/empresa/ofertas/nueva')}>
-              Crear primera oferta
-            </button>
+            {isVerified ? (
+              <>
+                <p>Todavía no publicaste ninguna oferta.</p>
+                <button className={styles.newBtn} onClick={() => navigate('/empresa/ofertas/nueva')}>
+                  Crear primera oferta
+                </button>
+              </>
+            ) : (
+              <p>Podrás publicar ofertas una vez que tu cuenta sea verificada.</p>
+            )}
           </div>
         ) : (
           <div className={styles.table}>

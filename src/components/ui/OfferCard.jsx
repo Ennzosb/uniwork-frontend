@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom'
 import styles from './OfferCard.module.css'
 
+const CATEGORY_LABELS = {
+  flexible: 'Empleo flexible',
+  internship: 'Pasantía y Carrera',
+}
+
 function OfferCard({ offer }) {
-  const initial = offer.company_name?.charAt(0).toUpperCase() || '?'
+  const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
+  const initial = companyName.charAt(0).toUpperCase()
+  const category = CATEGORY_LABELS[offer.category] ?? null
+  const city = offer.city ?? offer.location
+  const schedule = offer.schedule ?? offer.job_type
 
   return (
     <div className={styles.card}>
@@ -13,8 +22,9 @@ function OfferCard({ offer }) {
             <h3 className={styles.title}>{offer.title}</h3>
             {offer.is_new && <span className={styles.badge}>Nuevo</span>}
           </div>
-          <p className={styles.company}>{offer.company_name}</p>
+          <p className={styles.company}>{companyName}</p>
         </div>
+        {category && <span className={styles.categoryBadge}>{category}</span>}
       </div>
 
       {offer.tags?.length > 0 && (
@@ -26,8 +36,8 @@ function OfferCard({ offer }) {
       )}
 
       <div className={styles.meta}>
-        <span>{offer.location}</span>
-        <span>{offer.job_type}</span>
+        {city && <span>📍 {city}</span>}
+        {schedule && <span className={styles.metaDot}>{schedule}</span>}
       </div>
 
       {offer.salary && (

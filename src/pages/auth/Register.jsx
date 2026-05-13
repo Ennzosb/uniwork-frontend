@@ -11,9 +11,9 @@ function Register() {
     email: '',
     password: '',
     role: 'student',
-    first_name: '',
-    last_name: '',
-    company_name: '',
+    firstName: '',
+    lastName: '',
+    companyName: '',
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -70,8 +70,8 @@ function Register() {
                 <input
                   className={styles.input}
                   type="text"
-                  name="first_name"
-                  value={form.first_name}
+                  name="firstName"
+                  value={form.firstName}
                   onChange={handleChange}
                   placeholder="Juan"
                   required
@@ -82,8 +82,8 @@ function Register() {
                 <input
                   className={styles.input}
                   type="text"
-                  name="last_name"
-                  value={form.last_name}
+                  name="lastName"
+                  value={form.lastName}
                   onChange={handleChange}
                   placeholder="Perez"
                   required
@@ -98,8 +98,8 @@ function Register() {
               <input
                 className={styles.input}
                 type="text"
-                name="company_name"
-                value={form.company_name}
+                name="companyName"
+                value={form.companyName}
                 onChange={handleChange}
                 placeholder="Mi Empresa S.A."
                 required

@@ -12,8 +12,7 @@ function EmpresaOferta() {
   const [form, setForm] = useState({
     title: '',
     description: '',
-    location: '',
-    job_type: 'Part-time',
+    city: '',
     modality: 'presential',
     schedule: 'part-time',
     category: 'flexible',
@@ -33,8 +32,7 @@ function EmpresaOferta() {
         setForm({
           title: o.title || '',
           description: o.description || '',
-          location: o.location || '',
-          job_type: o.job_type || 'Part-time',
+          city: o.city || '',
           modality: o.modality || 'presential',
           schedule: o.schedule || 'part-time',
           category: o.category || 'flexible',
@@ -123,28 +121,15 @@ function EmpresaOferta() {
 
             <div className={styles.row}>
               <div className={styles.field}>
-                <label className={styles.label}>Ubicación</label>
+                <label className={styles.label}>Ciudad</label>
                 <input
                   className={styles.input}
-                  name="location"
-                  value={form.location}
+                  name="city"
+                  value={form.city}
                   onChange={handleChange}
-                  placeholder="Ej: Buenos Aires, Remoto..."
-                  required
+                  placeholder="Ej: Buenos Aires, Córdoba, Remoto..."
                 />
               </div>
-              <div className={styles.field}>
-                <label className={styles.label}>Tipo de jornada</label>
-                <select className={styles.select} name="job_type" value={form.job_type} onChange={handleChange}>
-                  <option value="Part-time">Part-time</option>
-                  <option value="Full-time">Full-time</option>
-                  <option value="Pasantía">Pasantía</option>
-                  <option value="Freelance">Freelance</option>
-                </select>
-              </div>
-            </div>
-
-            <div className={styles.row}>
               <div className={styles.field}>
                 <label className={styles.label}>Modalidad</label>
                 <select className={styles.select} name="modality" value={form.modality} onChange={handleChange}>
@@ -153,6 +138,9 @@ function EmpresaOferta() {
                   <option value="hybrid">Híbrido</option>
                 </select>
               </div>
+            </div>
+
+            <div className={styles.row}>
               <div className={styles.field}>
                 <label className={styles.label}>Horario</label>
                 <select className={styles.select} name="schedule" value={form.schedule} onChange={handleChange}>
@@ -160,9 +148,6 @@ function EmpresaOferta() {
                   <option value="part-time">Part-time</option>
                 </select>
               </div>
-            </div>
-
-            <div className={styles.row}>
               <div className={styles.field}>
                 <label className={styles.label}>Categoría</label>
                 <select className={styles.select} name="category" value={form.category} onChange={handleChange}>
@@ -170,6 +155,9 @@ function EmpresaOferta() {
                   <option value="internship">Pasantía y carrera</option>
                 </select>
               </div>
+            </div>
+
+            <div className={styles.row}>
               <div className={styles.field}>
                 <label className={styles.label}>Salario mensual (opcional)</label>
                 <input

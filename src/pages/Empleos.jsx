@@ -11,7 +11,8 @@ function Empleos() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    api.get('/offers', { params: { type: 'flexible', search, location } })
+    setLoading(true)
+    api.get('/offers', { params: { category: 'flexible', search, city: location } })
       .then(res => setOffers(res.data.offers || []))
       .catch(() => setOffers([]))
       .finally(() => setLoading(false))

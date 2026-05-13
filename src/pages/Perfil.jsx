@@ -7,12 +7,12 @@ import styles from './Perfil.module.css'
 function Perfil() {
   const { user } = useAuth()
   const [form, setForm] = useState({
-    first_name: '',
-    last_name: '',
-    email: '',
+    firstName: '',
+    lastName: '',
     bio: '',
     institution: '',
     city: '',
+    career: '',
   })
   const [cvName, setCvName] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -24,14 +24,14 @@ function Perfil() {
       .then(res => {
         const p = res.data.profile
         setForm({
-          first_name: p.first_name || '',
-          last_name: p.last_name || '',
-          email: p.email || '',
+          firstName: p.firstName || '',
+          lastName: p.lastName || '',
           bio: p.bio || '',
           institution: p.institution || '',
           city: p.city || '',
+          career: p.career || '',
         })
-        setCvName(p.cv_filename || null)
+        setCvName(p.cvPath || null)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -75,7 +75,7 @@ function Perfil() {
           <div className={styles.left}>
             <div className={styles.avatarCard}>
               <div className={styles.avatarCircle}>👤</div>
-              <h2 className={styles.name}>{form.first_name} {form.last_name}</h2>
+              <h2 className={styles.name}>{form.firstName} {form.lastName}</h2>
               <p className={styles.meta}>{form.institution}</p>
               <p className={styles.meta}>{form.city}</p>
             </div>
@@ -86,7 +86,7 @@ function Perfil() {
                 <>
                   <p className={styles.cvName}>📄 {cvName}</p>
                   <label className={styles.cvBtn}>
-                    Ver CV
+                    Cambiar CV
                     <input type="file" accept=".pdf" onChange={handleCv} hidden />
                   </label>
                 </>
@@ -106,27 +106,32 @@ function Perfil() {
               <div className={styles.row}>
                 <div className={styles.field}>
                   <label className={styles.label}>Nombre</label>
-                  <input className={styles.input} name="first_name" value={form.first_name} onChange={handleChange} />
+                  <input className={styles.input} name="firstName" value={form.firstName} onChange={handleChange} />
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label}>Apellido</label>
-                  <input className={styles.input} name="last_name" value={form.last_name} onChange={handleChange} />
+                  <input className={styles.input} name="lastName" value={form.lastName} onChange={handleChange} />
                 </div>
               </div>
 
               <div className={styles.field}>
-                <label className={styles.label}>Mail</label>
-                <input className={styles.input} name="email" value={form.email} onChange={handleChange} type="email" />
-              </div>
-
-              <div className={styles.field}>
-                <label className={styles.label}>Sobre mi</label>
+                <label className={styles.label}>Sobre mí</label>
                 <textarea className={styles.textarea} name="bio" value={form.bio} onChange={handleChange} rows={4} />
               </div>
 
               <div className={styles.field}>
                 <label className={styles.label}>Institución</label>
                 <input className={styles.input} name="institution" value={form.institution} onChange={handleChange} />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Carrera</label>
+                <input className={styles.input} name="career" value={form.career} onChange={handleChange} />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Ciudad</label>
+                <input className={styles.input} name="city" value={form.city} onChange={handleChange} />
               </div>
 
               <div className={styles.field}>
