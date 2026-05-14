@@ -13,24 +13,26 @@ function OfferFilters({ onChange }) {
   const [city, setCity] = useState('')
   const [modality, setModality] = useState('')
   const [schedule, setSchedule] = useState('')
+  const [featured, setFeatured] = useState(false)
   const debounceRef = useRef(null)
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
-      onChange({ search, city, modality, schedule })
+      onChange({ search, city, modality, schedule, featured })
     }, 350)
     return () => clearTimeout(debounceRef.current)
-  }, [search, city, modality, schedule])
+  }, [search, city, modality, schedule, featured])
 
   const handleClear = () => {
     setSearch('')
     setCity('')
     setModality('')
     setSchedule('')
+    setFeatured(false)
   }
 
-  const hasFilters = search || city || modality || schedule
+  const hasFilters = search || city || modality || schedule || featured
 
   return (
     <div className={styles.wrapper}>
@@ -53,6 +55,17 @@ function OfferFilters({ onChange }) {
         {hasFilters && (
           <button className={styles.clearBtn} onClick={handleClear}>Limpiar filtros</button>
         )}
+      </div>
+      <div className={styles.featuredRow}>
+        <label className={styles.featuredLabel}>
+          <input
+            type="checkbox"
+            checked={featured}
+            onChange={e => setFeatured(e.target.checked)}
+            className={styles.featuredCheck}
+          />
+          ⭐ Solo destacadas
+        </label>
       </div>
     </div>
   )

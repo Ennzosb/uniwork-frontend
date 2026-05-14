@@ -11,6 +11,7 @@ function OfertaDetalle() {
   const navigate = useNavigate()
   const [offer, setOffer] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [notAvailable, setNotAvailable] = useState(false)
   const [applying, setApplying] = useState(false)
   const [applied, setApplied] = useState(false)
   const [error, setError] = useState('')
@@ -25,7 +26,7 @@ function OfertaDetalle() {
         setOffer(res.data.offer)
         setApplied(res.data.offer.already_applied || false)
       })
-      .catch(() => navigate('/'))
+      .catch(() => setNotAvailable(true))
       .finally(() => setLoading(false))
   }, [id])
 
@@ -56,7 +57,22 @@ function OfertaDetalle() {
   }
 
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
-  if (!offer) return null
+
+  if (notAvailable) return (
+    <>
+      <Navbar />
+      <main className={styles.container}>
+        <div className={styles.card}>
+          <div className={styles.notAvailable}>
+            <span className={styles.notAvailableIcon}>📭</span>
+            <h2>Oferta no disponible</h2>
+            <p>Esta oferta fue cerrada o eliminada por la empresa.</p>
+            <button className={styles.applyBtn} onClick={() => navigate(-1)}>Volver</button>
+          </div>
+        </div>
+      </main>
+    </>
+  )
 
   const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
   const isStudent = user?.role === 'student'

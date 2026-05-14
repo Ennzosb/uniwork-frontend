@@ -111,3 +111,116 @@
   .logoutBtn:hover {
     color: var(--red);
   }
+
+  .bellWrapper {
+    position: relative;
+  }
+  
+  .bellBtn {
+    background: none;
+    font-size: 1.2rem;
+    padding: 0.25rem;
+    position: relative;
+    line-height: 1;
+  }
+  
+  .badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+  
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 320px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    z-index: 200;
+    overflow: hidden;
+  }
+  
+  .dropdownHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--gray-200);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--gray-800);
+  }
+  
+  .markAll {
+    background: none;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  
+  .markAll:hover {
+    text-decoration: underline;
+  }
+  
+  .dropdownList {
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  
+  .notifItem {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  
+  .notifItem:hover {
+    background: var(--gray-50);
+  }
+  
+  .notifItem.unread {
+    background: var(--primary-light);
+  }
+  
+  .notifItem.unread:hover {
+    background: #ddd6fe;
+  }
+  
+  .notifTitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 0.2rem;
+  }
+  
+  .notifMsg {
+    font-size: 0.8rem;
+    color: var(--gray-600);
+    margin-bottom: 0.25rem;
+  }
+  
+  .notifDate {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+  }
+  
+  .empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--gray-400);
+    font-size: 0.875rem;
+  }

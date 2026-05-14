@@ -9,6 +9,7 @@ const STATUS_LABEL = {
   reviewing: 'En revisión',
   accepted: 'Aceptada',
   rejected: 'Rechazada',
+  closed: 'Cerrada',
 }
 
 const STATUS_COLOR = {
@@ -16,6 +17,7 @@ const STATUS_COLOR = {
   reviewing: 'purple',
   accepted: 'green',
   rejected: 'red',
+  closed: 'gray',
 }
 
 const TABS = [
@@ -24,6 +26,7 @@ const TABS = [
   { key: 'reviewing', label: 'En revisión' },
   { key: 'accepted', label: 'Aceptadas' },
   { key: 'rejected', label: 'Rechazadas' },
+  { key: 'closed', label: 'Cerradas' },
 ]
 
 function MisPostulaciones() {
@@ -58,18 +61,22 @@ function MisPostulaciones() {
         ) : (
           <>
             <div className={styles.tabs}>
-              {TABS.map(tab => (
-                <button
-                  key={tab.key}
-                  className={`${styles.tab} ${activeTab === tab.key ? styles.tabActive : ''}`}
-                  onClick={() => setActiveTab(tab.key)}
-                >
-                  {tab.label}
-                  <span className={styles.tabCount}>
-                    {tab.key === 'all' ? applications.length : applications.filter(a => a.status === tab.key).length}
-                  </span>
-                </button>
-              ))}
+              {TABS.map(tab => {
+                const count = tab.key === 'all'
+                  ? applications.length
+                  : applications.filter(a => a.status === tab.key).length
+                if (tab.key !== 'all' && count === 0) return null
+                return (
+                  <button
+                    key={tab.key}
+                    className={`${styles.tab} ${activeTab === tab.key ? styles.tabActive : ''}`}
+                    onClick={() => setActiveTab(tab.key)}
+                  >
+                    {tab.label}
+                    <span className={styles.tabCount}>{count}</span>
+                  </button>
+                )
+              })}
             </div>
 
             {filtered.length === 0 ? (
@@ -80,8 +87,9 @@ function MisPostulaciones() {
                   const title = app.jobOffer?.title ?? ''
                   const companyName = app.jobOffer?.company?.companyName ?? ''
                   const offerId = app.jobOffer?.id ?? ''
+                  const isClosed = app.status === 'closed'
                   return (
-                    <div key={app.id} className={styles.card}>
+                    <div key={app.id} className={`${styles.card} ${isClosed ? styles.cardClosed : ''}`}>
                       <div className={styles.cardLeft}>
                         <div className={styles.avatar}>
                           {companyName.charAt(0).toUpperCase()}
@@ -98,9 +106,13 @@ function MisPostulaciones() {
                         <span className={`${styles.status} ${styles[STATUS_COLOR[app.status]]}`}>
                           {STATUS_LABEL[app.status] || app.status}
                         </span>
-                        <Link to={`/ofertas/${offerId}`} className={styles.detailBtn}>
-                          Ver oferta
-                        </Link>
+                        {isClosed ? (
+                          <span className={styles.unavailable}>Oferta no disponible</span>
+                        ) : (
+                          <Link to={`/ofertas/${offerId}`} className={styles.detailBtn}>
+                            Ver oferta
+                          </Link>
+                        )}
                       </div>
                     </div>
                   )

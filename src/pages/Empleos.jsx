@@ -17,6 +17,7 @@ function Empleos() {
     if (filters.city) params.city = filters.city
     if (filters.modality) params.modality = filters.modality
     if (filters.schedule) params.schedule = filters.schedule
+    if (filters.featured) params.isFeatured = true
     api.get('/offers', { params })
       .then(res => setOffers(res.data.offers || []))
       .catch(() => setOffers([]))
