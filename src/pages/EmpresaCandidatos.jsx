@@ -56,6 +56,7 @@ function EmpresaCandidatos() {
 
   const statusLabel = function(status) {
     if (status === 'reviewing') return { text: 'En revisión', cls: styles.statusReviewing }
+    if (status === 'interview') return { text: 'Entrevista', cls: styles.statusReviewing }
     if (status === 'accepted') return { text: 'Aceptado', cls: styles.statusAccepted }
     if (status === 'rejected') return { text: 'Rechazado', cls: styles.statusRejected }
     return { text: 'Enviada', cls: styles.statusSent }
@@ -124,8 +125,8 @@ function EmpresaCandidatos() {
                       value={app.status}
                       onChange={function(e) { handleStatus(app.id, e.target.value) }}
                     >
-                      <option value="sent">Enviada</option>
                       <option value="reviewing">En revisión</option>
+                      <option value="interview">Entrevista</option>
                       <option value="accepted">Aceptar</option>
                       <option value="rejected">Rechazar</option>
                     </select>

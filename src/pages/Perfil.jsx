@@ -31,7 +31,7 @@ function Perfil() {
           city: p.city || '',
           career: p.career || '',
         })
-        setCvLoaded(!!p.cvPath)
+        setCvLoaded(!!p.cvFileName)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -56,10 +56,10 @@ function Perfil() {
     const fd = new FormData()
     fd.append('cv', file)
     try {
-      await api.post('/students/profile/cv', fd, {
+      const res = await api.post('/students/profile/cv', fd, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
-      setCvLoaded(true)
+      if (res.data.cvFileName) setCvLoaded(true)
     } catch {}
   }
 

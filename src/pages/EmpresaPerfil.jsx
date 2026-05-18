@@ -30,7 +30,6 @@ function EmpresaPerfil() {
           city: p.city || '',
           industry: p.industry || '',
         })
-        if (p.logoPath) setLogoPreview(p.logoPath)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
