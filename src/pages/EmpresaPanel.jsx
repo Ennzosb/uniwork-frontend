@@ -12,6 +12,11 @@ const AVAILABILITY_LABELS = {
   'part-time': 'Part-time',
 }
 
+const SCHEDULE_LABELS = {
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+}
+
 function EmpresaPanel() {
   const [offers, setOffers] = useState([])
   const [stats, setStats] = useState({ total: 0, active: 0, applications: 0 })
@@ -68,10 +73,9 @@ function EmpresaPanel() {
     }
   }
 
-  const statusLabel = status => {
-    if (status === 'active') return { text: 'Activa', cls: styles.statusActive }
-    if (status === 'closed') return { text: 'Cerrada', cls: styles.statusClosed }
-    return { text: 'Borrador', cls: styles.statusDraft }
+  const statusLabel = isActive => {
+    if (isActive) return { text: 'Activa', cls: styles.statusActive }
+    return { text: 'Inactiva', cls: styles.statusClosed }
   }
 
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
@@ -144,7 +148,7 @@ function EmpresaPanel() {
             </div>
 
             {offers.map(offer => {
-              const { text, cls } = statusLabel(offer.status)
+              const { text, cls } = statusLabel(offer.isActive)
               return (
                 <div key={offer.id} className={styles.tableRow}>
                   <div className={styles.offerInfo}>
@@ -153,10 +157,10 @@ function EmpresaPanel() {
                     </div>
                     <div>
                       <p className={styles.offerTitle}>{offer.title}</p>
-                      <p className={styles.offerLocation}>{offer.location}</p>
+                      <p className={styles.offerLocation}>{offer.city}</p>
                     </div>
                   </div>
-                  <span className={styles.jobType}>{offer.job_type}</span>
+                  <span className={styles.jobType}>{SCHEDULE_LABELS[offer.schedule] || offer.schedule}</span>
                   <Link
                     to={`/empresa/ofertas/${offer.id}/candidatos`}
                     className={styles.candidatesLink}

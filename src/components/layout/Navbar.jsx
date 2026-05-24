@@ -66,6 +66,12 @@ function Navbar() {
     navigate('/')
   }
 
+  const profilePath = () => {
+    if (user.role === 'student') return '/perfil'
+    if (user.role === 'company') return '/empresa/perfil'
+    return null
+  }
+
   return (
     <nav className={styles.navbar}>
       <Link to="/" className={styles.logo}>
@@ -134,12 +140,13 @@ function Navbar() {
               )}
             </div>
 
-            <Link
-              to={user.role === 'student' ? '/perfil' : '/empresa/perfil'}
-              className={styles.profileLink}
-            >
-              👤 {user.first_name || user.company_name || 'Mi Perfil'}
-            </Link>
+            {profilePath() ? (
+              <Link to={profilePath()} className={styles.profileLink}>
+                👤 Mi Perfil
+              </Link>
+            ) : (
+              <span className={styles.profileLink}>👤 Admin</span>
+            )}
             <button className={styles.logoutBtn} onClick={handleLogout}>Salir</button>
           </>
         ) : (
