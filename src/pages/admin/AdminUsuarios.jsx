@@ -7,12 +7,15 @@ const ROLE_LABELS = { student: "Estudiante", company: "Empresa", admin: "Admin" 
 export default function AdminUsuarios() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showInactive, setShowInactive] = useState(false);
 
-  useEffect(() => { fetchUsers(); }, []);
+  useEffect(() => { fetchUsers(); }, [showInactive]);
 
   async function fetchUsers() {
+    setLoading(true);
     try {
-      const r = await api.get("/admin/users");
+      const params = showInactive ? { isActive: 'false' } : {};
+      const r = await api.get("/admin/users", { params });
       setUsers(r.data.users ?? r.data);
     } finally {
       setLoading(false);
@@ -40,6 +43,16 @@ export default function AdminUsuarios() {
       <p className={styles.pageDesc}>
         La suspensión bloquea el acceso a la cuenta. La eliminación es permanente.
       </p>
+
+      <div className={styles.filterRow}>
+        <button
+          className={showInactive ? styles.btnDanger : styles.btnSecondary}
+          onClick={() => setShowInactive(prev => !prev)}
+        >
+          {showInactive ? 'Ver activos' : 'Ver suspendidos'}
+        </button>
+      </div>
+
       <div className={styles.tableWrap}>
         <table className={styles.table}>
           <thead>
@@ -54,6 +67,13 @@ export default function AdminUsuarios() {
             </tr>
           </thead>
           <tbody>
+            {users.length === 0 && (
+              <tr>
+                <td colSpan={7} style={{ textAlign: 'center', color: '#6b7280', padding: '2rem' }}>
+                  No hay usuarios {showInactive ? 'suspendidos' : 'activos'}.
+                </td>
+              </tr>
+            )}
             {users.map(u => (
               <tr key={u.id}>
                 <td>{u.id}</td>
@@ -83,7 +103,7 @@ export default function AdminUsuarios() {
                       {u.isActive ? "Suspender" : "Reactivar"}
                     </button>
                   )}
-                  {u.role !== "admin" && (
+                  {u.role !== "admin" && u.isActive && (
                     <button className={styles.btnDanger} onClick={() => deleteUser(u.id)}>
                       Eliminar
                     </button>

@@ -4,12 +4,25 @@ import Navbar from '../components/layout/Navbar'
 import api from '../services/api'
 import styles from './EmpresaPanel.module.css'
 
+const AVAILABILITY_LABELS = {
+  morning: 'Mañana',
+  afternoon: 'Tarde',
+  night: 'Noche',
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+}
+
 function EmpresaPanel() {
   const [offers, setOffers] = useState([])
   const [stats, setStats] = useState({ total: 0, active: 0, applications: 0 })
   const [isVerified, setIsVerified] = useState(true)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
+
+  const [candidateFilters, setCandidateFilters] = useState({ career: '', city: '', studyYear: '', availability: '' })
+  const [candidates, setCandidates] = useState([])
+  const [candidatesLoading, setCandidatesLoading] = useState(false)
+  const [candidatesSearched, setCandidatesSearched] = useState(false)
 
   useEffect(() => {
     Promise.all([
@@ -34,6 +47,25 @@ function EmpresaPanel() {
       setOffers(prev => prev.filter(o => o.id !== id))
       setStats(prev => ({ ...prev, total: prev.total - 1 }))
     } catch {}
+  }
+
+  const handleSearchCandidates = async (e) => {
+    e.preventDefault()
+    setCandidatesLoading(true)
+    setCandidatesSearched(true)
+    try {
+      const params = {}
+      if (candidateFilters.career) params.career = candidateFilters.career
+      if (candidateFilters.city) params.city = candidateFilters.city
+      if (candidateFilters.studyYear) params.studyYear = candidateFilters.studyYear
+      if (candidateFilters.availability) params.availability = candidateFilters.availability
+      const res = await api.get('/companies/candidates', { params })
+      setCandidates(res.data.candidates || [])
+    } catch {
+      setCandidates([])
+    } finally {
+      setCandidatesLoading(false)
+    }
   }
 
   const statusLabel = status => {
@@ -151,6 +183,78 @@ function EmpresaPanel() {
             })}
           </div>
         )}
+
+        <h2 className={styles.sectionTitle} style={{ marginTop: '2.5rem' }}>Buscar candidatos</h2>
+        <p className={styles.candidatesSubtitle}>Encontrá estudiantes según carrera, ciudad, año y disponibilidad.</p>
+
+        <form className={styles.candidatesForm} onSubmit={handleSearchCandidates}>
+          <input
+            className={styles.candidateInput}
+            placeholder="Carrera (ej: Ingeniería)"
+            value={candidateFilters.career}
+            onChange={e => setCandidateFilters(prev => ({ ...prev, career: e.target.value }))}
+          />
+          <input
+            className={styles.candidateInput}
+            placeholder="Ciudad"
+            value={candidateFilters.city}
+            onChange={e => setCandidateFilters(prev => ({ ...prev, city: e.target.value }))}
+          />
+          <input
+            className={styles.candidateInput}
+            placeholder="Año de cursada"
+            type="number"
+            min="1"
+            max="10"
+            value={candidateFilters.studyYear}
+            onChange={e => setCandidateFilters(prev => ({ ...prev, studyYear: e.target.value }))}
+          />
+          <select
+            className={styles.candidateSelect}
+            value={candidateFilters.availability}
+            onChange={e => setCandidateFilters(prev => ({ ...prev, availability: e.target.value }))}
+          >
+            <option value="">Cualquier disponibilidad</option>
+            <option value="morning">Mañana</option>
+            <option value="afternoon">Tarde</option>
+            <option value="night">Noche</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+          </select>
+          <button type="submit" className={styles.searchBtn} disabled={candidatesLoading}>
+            {candidatesLoading ? 'Buscando...' : 'Buscar'}
+          </button>
+        </form>
+
+        {candidatesSearched && !candidatesLoading && candidates.length === 0 && (
+          <div className={styles.candidatesEmpty}>
+            No se encontraron estudiantes con esos filtros.
+          </div>
+        )}
+
+        {candidates.length > 0 && (
+          <div className={styles.candidatesList}>
+            {candidates.map(c => (
+              <div key={c.id} className={styles.candidateCard}>
+                <div className={styles.candidateAvatar}>
+                  {c.firstName?.charAt(0).toUpperCase()}
+                </div>
+                <div className={styles.candidateInfo}>
+                  <p className={styles.candidateName}>{c.firstName} {c.lastName}</p>
+                  {c.user?.email && <p className={styles.candidateMeta}>{c.user.email}</p>}
+                  {c.career && <p className={styles.candidateCareer}>{c.career}{c.studyYear ? ` · Año ${c.studyYear}` : ''}</p>}
+                  {c.institution && <p className={styles.candidateMeta}>{c.institution}</p>}
+                  <div className={styles.candidateTags}>
+                    {c.city && <span className={styles.candidateTag}>{c.city}</span>}
+                    {c.availability && <span className={styles.candidateTag}>{AVAILABILITY_LABELS[c.availability] || c.availability}</span>}
+                  </div>
+                  {c.bio && <p className={styles.candidateBio}>{c.bio}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
       </main>
     </>
   )

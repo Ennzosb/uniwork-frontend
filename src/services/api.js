@@ -20,7 +20,8 @@ api.interceptors.response.use(
   error => {
     if (error.response?.status === 401) {
       const isAuthRoute = error.config?.url?.includes('/auth/login') || 
-                          error.config?.url?.includes('/auth/register')
+                          error.config?.url?.includes('/auth/register') ||
+                          error.config?.url?.includes('/auth/logout')
       if (!isAuthRoute) {
         const token = localStorage.getItem('token')
         if (token) {
