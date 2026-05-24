@@ -125,6 +125,7 @@ function EmpresaCandidatos() {
                       value={app.status}
                       onChange={function(e) { handleStatus(app.id, e.target.value) }}
                     >
+                      <option value="sent" disabled>Enviada</option>
                       <option value="reviewing">En revisión</option>
                       <option value="interview">Entrevista</option>
                       <option value="accepted">Aceptar</option>
