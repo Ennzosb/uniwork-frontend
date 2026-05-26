@@ -45,12 +45,17 @@ function EmpresaPanel() {
     }).catch(() => {}).finally(() => setLoading(false))
   }, [])
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('¿Eliminar esta oferta?')) return
+  const handleToggle = async (id, currentStatus) => {
+    const action = currentStatus ? 'pausar' : 'reactivar'
+    if (!window.confirm(`¿Querés ${action} esta oferta?`)) return
     try {
-      await api.delete(`/offers/${id}`)
-      setOffers(prev => prev.filter(o => o.id !== id))
-      setStats(prev => ({ ...prev, total: prev.total - 1 }))
+      const res = await api.put(`/companies/offers/${id}/toggle`)
+      const updated = res.data.offer
+      setOffers(prev => prev.map(o => o.id === id ? { ...o, isActive: updated.isActive } : o))
+      setStats(prev => ({
+        ...prev,
+        active: updated.isActive ? prev.active + 1 : prev.active - 1,
+      }))
     } catch {}
   }
 
@@ -75,7 +80,7 @@ function EmpresaPanel() {
 
   const statusLabel = isActive => {
     if (isActive) return { text: 'Activa', cls: styles.statusActive }
-    return { text: 'Inactiva', cls: styles.statusClosed }
+    return { text: 'Pausada', cls: styles.statusClosed }
   }
 
   if (loading) return <><Navbar /><p style={{ padding: '2rem' }}>Cargando...</p></>
@@ -176,10 +181,10 @@ function EmpresaPanel() {
                       Editar
                     </button>
                     <button
-                      className={styles.deleteBtn}
-                      onClick={() => handleDelete(offer.id)}
+                      className={offer.isActive ? styles.deleteBtn : styles.editBtn}
+                      onClick={() => handleToggle(offer.id, offer.isActive)}
                     >
-                      Eliminar
+                      {offer.isActive ? 'Pausar' : 'Reactivar'}
                     </button>
                   </div>
                 </div>

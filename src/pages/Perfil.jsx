@@ -4,10 +4,19 @@ import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import styles from './Perfil.module.css'
 
+const AVAILABILITY_LABELS = {
+  morning: 'Mañana',
+  afternoon: 'Tarde',
+  night: 'Noche',
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+}
+
 function Perfil() {
   const { user, login } = useAuth()
   const [form, setForm] = useState({
     firstName: '', lastName: '', bio: '', institution: '', city: '', career: '',
+    studyYear: '', availability: '',
   })
   const [cvLoaded, setCvLoaded] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -35,6 +44,8 @@ function Perfil() {
           institution: p.institution || '',
           city: p.city || '',
           career: p.career || '',
+          studyYear: p.studyYear || '',
+          availability: p.availability || '',
         })
         setCvLoaded(!!p.cvFileName)
       })
@@ -180,6 +191,32 @@ function Perfil() {
               <div className={styles.field}>
                 <label className={styles.label}>Carrera</label>
                 <input className={styles.input} name="career" value={form.career} onChange={handleChange} />
+              </div>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Año de cursada</label>
+                  <input
+                    className={styles.input}
+                    name="studyYear"
+                    type="number"
+                    min="1"
+                    max="10"
+                    value={form.studyYear}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Disponibilidad</label>
+                  <select className={styles.input} name="availability" value={form.availability} onChange={handleChange}>
+                    <option value="">Sin especificar</option>
+                    <option value="morning">Mañana</option>
+                    <option value="afternoon">Tarde</option>
+                    <option value="night">Noche</option>
+                    <option value="full-time">Full-time</option>
+                    <option value="part-time">Part-time</option>
+                  </select>
+                </div>
               </div>
 
               <div className={styles.field}>
