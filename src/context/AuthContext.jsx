@@ -15,7 +15,7 @@ export function AuthProvider({ children }) {
     }
     api.get('/auth/me')
       .then(res => setUser(res.data.user))
-      .catch(() => localStorage.removeItem('token'))
+      .catch(err => { if (err?.response?.status !== 429) localStorage.removeItem('token') })
       .finally(() => setLoading(false))
   }, [])
 

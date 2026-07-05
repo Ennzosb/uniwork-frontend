@@ -5,6 +5,12 @@ import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import styles from './OfertaDetalle.module.css'
 
+const MODALITY_LABELS = {
+  presential: 'Presencial',
+  remote: 'Remoto',
+  hybrid: 'Híbrido',
+}
+
 function OfertaDetalle() {
   const { id } = useParams()
   const { user } = useAuth()
@@ -76,6 +82,7 @@ function OfertaDetalle() {
 
   const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
   const isStudent = user?.role === 'student'
+  const modality = MODALITY_LABELS[offer.modality] ?? null
 
   return (
     <>
@@ -98,6 +105,7 @@ function OfertaDetalle() {
           <div className={styles.meta}>
             <span>📍 {offer.city ?? offer.location}</span>
             <span>💼 {offer.schedule ?? offer.job_type}</span>
+            {modality && <span>🖥 {modality}</span>}
             {offer.salary && <span>💰 ${offer.salary} / mes</span>}
           </div>
 

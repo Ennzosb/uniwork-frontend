@@ -6,12 +6,19 @@ const CATEGORY_LABELS = {
   internship: 'Pasantía y Carrera',
 }
 
+const MODALITY_LABELS = {
+  presential: 'Presencial',
+  remote: 'Remoto',
+  hybrid: 'Híbrido',
+}
+
 function OfferCard({ offer }) {
   const companyName = offer.company?.companyName ?? offer.company_name ?? '?'
   const initial = companyName.charAt(0).toUpperCase()
   const category = CATEGORY_LABELS[offer.category] ?? null
   const city = offer.city ?? offer.location
   const schedule = offer.schedule ?? offer.job_type
+  const modality = MODALITY_LABELS[offer.modality] ?? null
 
   return (
     <div className={styles.card}>
@@ -38,6 +45,7 @@ function OfferCard({ offer }) {
       <div className={styles.meta}>
         {city && <span>📍 {city}</span>}
         {schedule && <span className={styles.metaDot}>{schedule}</span>}
+        {modality && <span className={styles.metaDot}>{modality}</span>}
       </div>
 
       {offer.salary && (

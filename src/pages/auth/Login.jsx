@@ -33,49 +33,52 @@ function Login() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
-        <div className={styles.logo}>
-          <span className={styles.logoIcon}>U</span>
-          <span className={styles.logoText}>UniWork</span>
+      <div className={styles.backWrapper}>
+        <Link to="/" className={styles.backLink}>← Volver al inicio</Link>
+        <div className={styles.card}>
+          <div className={styles.logo}>
+            <span className={styles.logoIcon}>U</span>
+            <span className={styles.logoText}>UniWork</span>
+          </div>
+
+          <h1 className={styles.title}>Iniciar sesión</h1>
+
+          {error && <p className={styles.error}>{error}</p>}
+
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.field}>
+              <label className={styles.label}>Email</label>
+              <input
+                className={styles.input}
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label}>Contraseña</label>
+              <input
+                className={styles.input}
+                type="password"
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button className={styles.btn} type="submit" disabled={loading}>
+              {loading ? 'Ingresando...' : 'Ingresar'}
+            </button>
+          </form>
+
+          <p className={styles.footer}>
+            ¿No tenés cuenta? <Link to="/register" className={styles.footerLink}>Registrate</Link>
+          </p>
         </div>
-
-        <h1 className={styles.title}>Iniciar sesión</h1>
-
-        {error && <p className={styles.error}>{error}</p>}
-
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.field}>
-            <label className={styles.label}>Email</label>
-            <input
-              className={styles.input}
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="tu@email.com"
-              required
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Contraseña</label>
-            <input
-              className={styles.input}
-              type="password"
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              required
-            />
-          </div>
-          <button className={styles.btn} type="submit" disabled={loading}>
-            {loading ? 'Ingresando...' : 'Ingresar'}
-          </button>
-        </form>
-
-        <p className={styles.footer}>
-          ¿No tenés cuenta? <Link to="/register" className={styles.footerLink}>Registrate</Link>
-        </p>
       </div>
     </div>
   )

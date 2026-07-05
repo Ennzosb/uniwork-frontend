@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import Navbar from '../components/layout/Navbar'
 import api from '../services/api'
+import { useAuth } from '../context/AuthContext'
 import styles from './EmpresaPerfil.module.css'
 
 function EmpresaPerfil() {
+  const { login } = useAuth()
   const [form, setForm] = useState({
     companyName: '',
     contactEmail: '',
@@ -17,6 +19,16 @@ function EmpresaPerfil() {
   const [saving, setSaving] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
+
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
+  const [pwSaving, setPwSaving] = useState(false)
+  const [pwSuccess, setPwSuccess] = useState('')
+  const [pwError, setPwError] = useState('')
+
+  const [emailForm, setEmailForm] = useState({ newEmail: '', password: '' })
+  const [emailSaving, setEmailSaving] = useState(false)
+  const [emailSuccess, setEmailSuccess] = useState('')
+  const [emailError, setEmailError] = useState('')
 
   useEffect(() => {
     api.get('/companies/profile')
@@ -56,12 +68,63 @@ function EmpresaPerfil() {
     setSuccess(false)
     setError('')
     try {
-      await api.put('/companies/profile', form)
+      const payload = Object.fromEntries(
+        Object.entries(form).map(([k, v]) => [k, v.trim() === '' ? null : v.trim()])
+      )
+      await api.put('/companies/profile', payload)
       setSuccess(true)
     } catch {
       setError('Error al guardar. Intentá de nuevo.')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const handleChangePassword = async e => {
+    e.preventDefault()
+    setPwError('')
+    setPwSuccess('')
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setPwError('Las contraseñas no coinciden.')
+      return
+    }
+    setPwSaving(true)
+    try {
+      const res = await api.put('/auth/change-password', {
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword,
+      })
+      if (res.data.token) {
+        localStorage.setItem('token', res.data.token)
+      }
+      setPwSuccess('Contraseña actualizada correctamente.')
+      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+    } catch (err) {
+      setPwError(err.response?.data?.message || 'Error al cambiar la contraseña.')
+    } finally {
+      setPwSaving(false)
+    }
+  }
+
+  const handleChangeEmail = async e => {
+    e.preventDefault()
+    setEmailError('')
+    setEmailSuccess('')
+    setEmailSaving(true)
+    try {
+      const res = await api.put('/auth/change-email', emailForm)
+      if (res.data.token) {
+        localStorage.setItem('token', res.data.token)
+      }
+      if (res.data.user) {
+        login(res.data.token, res.data.user)
+      }
+      setEmailSuccess('Email actualizado correctamente.')
+      setEmailForm({ newEmail: '', password: '' })
+    } catch (err) {
+      setEmailError(err.response?.data?.message || 'Error al cambiar el email.')
+    } finally {
+      setEmailSaving(false)
     }
   }
 
@@ -156,6 +219,89 @@ function EmpresaPerfil() {
               <div className={styles.actions}>
                 <button className={styles.saveBtn} type="submit" disabled={saving}>
                   {saving ? 'Guardando...' : 'Guardar cambios'}
+                </button>
+              </div>
+            </form>
+
+            <form onSubmit={handleChangePassword} className={styles.form} style={{ marginTop: '1.5rem' }}>
+              <h3 className={styles.sectionTitle}>Cambiar contraseña</h3>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Contraseña actual</label>
+                <input
+                  className={styles.input}
+                  type="password"
+                  value={pwForm.currentPassword}
+                  onChange={e => setPwForm(p => ({ ...p, currentPassword: e.target.value }))}
+                  placeholder="••••••••"
+                />
+              </div>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Nueva contraseña</label>
+                  <input
+                    className={styles.input}
+                    type="password"
+                    value={pwForm.newPassword}
+                    onChange={e => setPwForm(p => ({ ...p, newPassword: e.target.value }))}
+                    placeholder="••••••••"
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Confirmar nueva contraseña</label>
+                  <input
+                    className={styles.input}
+                    type="password"
+                    value={pwForm.confirmPassword}
+                    onChange={e => setPwForm(p => ({ ...p, confirmPassword: e.target.value }))}
+                    placeholder="••••••••"
+                  />
+                </div>
+              </div>
+
+              {pwSuccess && <p className={styles.success}>{pwSuccess}</p>}
+              {pwError && <p className={styles.error}>{pwError}</p>}
+
+              <div className={styles.actions}>
+                <button className={styles.saveBtn} type="submit" disabled={pwSaving}>
+                  {pwSaving ? 'Guardando...' : 'Cambiar contraseña'}
+                </button>
+              </div>
+            </form>
+
+            <form onSubmit={handleChangeEmail} className={styles.form} style={{ marginTop: '1.5rem' }}>
+              <h3 className={styles.sectionTitle}>Cambiar email de acceso</h3>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Nuevo email</label>
+                  <input
+                    className={styles.input}
+                    type="email"
+                    value={emailForm.newEmail}
+                    onChange={e => setEmailForm(p => ({ ...p, newEmail: e.target.value }))}
+                    placeholder="nuevo@email.com"
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Contraseña para confirmar</label>
+                  <input
+                    className={styles.input}
+                    type="password"
+                    value={emailForm.password}
+                    onChange={e => setEmailForm(p => ({ ...p, password: e.target.value }))}
+                    placeholder="••••••••"
+                  />
+                </div>
+              </div>
+
+              {emailSuccess && <p className={styles.success}>{emailSuccess}</p>}
+              {emailError && <p className={styles.error}>{emailError}</p>}
+
+              <div className={styles.actions}>
+                <button className={styles.saveBtn} type="submit" disabled={emailSaving}>
+                  {emailSaving ? 'Guardando...' : 'Cambiar email'}
                 </button>
               </div>
             </form>
